@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أمثال تونسية</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#1553b0">
+  <style>
+    body{font-family:"Tahoma","Segoe UI","Amiri",Arial,sans-serif;margin:0;background:#f0f5ff;color:#0b1220;line-height:1.8;}
+    header{background:#1553b0;color:#fff;padding:16px;text-align:center;position:sticky;top:0;box-shadow:0 6px 16px rgba(0,0,0,.12);}
+    header h1{margin:0;font-size:1.35rem}
+    header p{margin:6px 0 0;font-size:.95rem;opacity:.9}
+    .wrap{max-width:900px;margin:20px auto 100px;padding:0 16px;}
+    ol{margin:0;padding:0;list-style:decimal inside;}
+    li{margin:10px 0;padding:12px;background:#fff;border:1px solid #e0eaff;border-radius:10px;cursor:pointer;}
+    li:hover{background:#e8f1ff;}
+    #detail{display:none;text-align:center;padding:40px 20px;}
+    #detail p{font-size:1.6rem;line-height:2.4rem;color:#0a2a66;}
+    .btn{margin-top:30px;background:#1553b0;color:#fff;padding:12px 20px;border:none;border-radius:10px;cursor:pointer;}
+    footer{position:fixed;bottom:10px;left:10px;right:10px;background:#fff;border:1px solid #e0eaff;border-radius:10px;padding:10px;text-align:center;color:#555;}
+  </style>
+  <script src="./data.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+      }
+      document.getElementById('title').textContent = window.APP_TITLE || "أمثال تونسية";
+      document.getElementById('subtitle').textContent = window.APP_SUBTITLE || "";
+      const list = document.getElementById('list');
+      (window.ITEMS || []).forEach((t) => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        list.appendChild(li);
+      });
+    });
+    document.addEventListener('click', (e)=>{
+      const li = e.target.closest('li'); if(!li) return;
+      const text = li.textContent.trim();
+      document.getElementById('detail-text').textContent = text;
+      document.getElementById('list-wrap').style.display='none';
+      document.getElementById('detail').style.display='block';
+    });
+    function goBack(){
+      document.getElementById('detail').style.display='none';
+      document.getElementById('list-wrap').style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1 id="title">أمثال تونسية</h1>
+    <p id="subtitle">١٠٠ مثل تونسي شعبي</p>
+  </header>
+
+  <main class="wrap">
+    <div id="list-wrap">
+      <ol id="list"></ol>
+    </div>
+
+    <div id="detail">
+      <p id="detail-text"></p>
+      <button class="btn" onclick="goBack()">العودة إلى الصفحة الرئيسية</button>
+    </div>
+  </main>
+
+  <footer>💡 عدّل المحتوى من ملف <b>data.js</b> — ارفع الملفات على GitHub Pages وسيعمل التطبيق.</footer>
+</body>
+</html>
